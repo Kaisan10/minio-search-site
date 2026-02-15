@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>かい鯖グループ 検索</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="200x200"
+      href="/favicon-200x200.png"
+    />
+    <style>
+      :root {
+        --color-bg: #f8f9fa;
+        --color-text: #202124;
+        --color-header-bg: #ffffff;
+        --color-border: #e8eaed;
+        --color-logo: #1a73e8;
+        --color-search-border: #dadce0;
+        --color-search-focus: #1a73e8;
+        --color-search-shadow: rgba(26, 115, 232, 0.2);
+        --color-search-btn: #1a73e8;
+        --color-search-btn-hover: #1557b0;
+        --color-stats: #70757a;
+        --color-result-bg: #ffffff;
+        --color-result-title: #1a73e8;
+        --color-result-url: #006621;
+        --color-result-desc: #4d5156;
+        --color-result-meta: #70757a;
+        --color-loading: #70757a;
+        --color-no-results: #70757a;
+        --color-error-bg: #fce8e6;
+        --color-error-text: #d93025;
+        --color-hint-bg: #f1f3f4;
+        --color-hint-text: #5f6368;
+        --color-hint-border: #dadce0;
+        --color-ai-btn: #34a853;
+        --color-ai-btn-hover: #2d8f45;
+        --color-ai-bg: #e6ffe6;
+        --color-ai-border: #e8f5e8;
+        --color-ai-message-user: #1a73e8;
+        --color-ai-message-assistant: #34a853;
+        --color-citation: #1a73e8;
+        --color-citation-hover: #1557b0;
+        --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --shadow-medium: 0 2px 8px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+        --border-radius-small: 4px;
+        --border-radius-large: 18px;
+        --color-scrollbar-bg: #f1f3f4;
+        --color-scrollbar-thumb: #c1c1c1;
+        --color-scrollbar-thumb-hover: #a8a8a8;
+      }
+
+      [data-theme="dark"] {
+        --color-bg: #202124;
+        --color-text: #e8eaed;
+        --color-header-bg: #303134;
+        --color-border: #3c4043;
+        --color-logo: #8ab4f8;
+        --color-search-border: #5f6368;
+        --color-search-focus: #8ab4f8;
+        --color-search-shadow: rgba(138, 180, 248, 0.2);
+        --color-search-btn: #8ab4f8;
+        --color-search-btn-hover: #aecbfa;
+        --color-stats: #9aa0a6;
+        --color-result-bg: #303134;
+        --color-result-title: #8ab4f8;
+        --color-result-url: #5bb974;
+        --color-result-desc: #bdc1c6;
+        --color-result-meta: #9aa0a6;
+        --color-loading: #9aa0a6;
+        --color-no-results: #9aa0a6;
+        --color-error-bg: #3c2b2b;
+        --color-error-text: #f28b82;
+        --color-hint-bg: #3c4043;
+        --color-hint-text: #9aa0a6;
+        --color-hint-border: #5f6368;
+        --color-ai-btn: #5bb974;
+        --color-ai-btn-hover: #68c77a;
+        --color-ai-bg: #2a3a2a;
+        --color-ai-border: #3c4c3c;
+        --color-ai-message-user: #1b3d56;
+        --color-ai-message-assistant: #5bb974;
+        --color-citation: #8ab4f8;
+        --color-citation-hover: #aecbfa;
+        --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-medium: 0 2px 8px rgba(0, 0, 0, 0.4);
+        --color-scrollbar-bg: #2a2a2a;
+        --color-scrollbar-thumb: #555;
+        --color-scrollbar-thumb-hover: #666;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        margin: 0;
+        line-height: 1.6;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .header {
+        background: var(--color-header-bg);
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-light);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 24px;
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--color-logo);
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .search-section {
+        flex: 1;
+        max-width: 600px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .search-input-container {
+        position: relative;
+        flex: 1;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 50px 0 20px;
+        font-size: 16px;
+        border: 2px solid var(--color-search-border);
+        border-radius: 22px;
+        outline: none;
+        transition: all 0.2s ease;
+        background: var(--color-result-bg);
+        color: var(--color-text);
+        font-family: inherit;
+      }
+
+      .search-input:focus {
+        border-color: var(--color-search-focus);
+        box-shadow: 0 0 0 4px var(--color-search-shadow);
+      }
+
+      .search-input::placeholder {
+        color: var(--color-stats);
+      }
+
+      .ai-toggle-btn {
+        position: absolute;
+        right: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--color-ai-btn);
+        border: none;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        box-shadow: var(--shadow-light);
+      }
+
+      .ai-toggle-btn:hover {
+        background: var(--color-ai-btn-hover);
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      .ai-toggle-btn.active {
+        background: var(--color-ai-message-assistant);
+        box-shadow: 0 0 0 2px var(--color-ai-border);
+      }
+
+      .theme-toggle {
+        position: relative;
+      }
+
+      .theme-current-btn {
+        background: var(--color-result-bg);
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+        border-radius: var(--border-radius);
+        padding: 10px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        min-height: 44px;
+      }
+
+      .theme-current-btn:hover {
+        background: var(--color-hint-bg);
+        border-color: var(--color-search-focus);
+      }
+
+      .theme-dropdown {
+        position: absolute;
+        top: 52px;
+        right: 0;
+        background: var(--color-header-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-medium);
+        min-width: 160px;
+        z-index: 200;
+        display: none;
+        overflow: hidden;
+      }
+
+      .theme-dropdown.show {
+        display: block;
+      }
+
+      .theme-option-btn {
+        background: none;
+        border: none;
+        color: var(--color-text);
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        transition: background-color 0.2s ease;
+      }
+
+      .theme-option-btn:hover {
+        background: var(--color-hint-bg);
+      }
+
+      .theme-option-btn.selected {
+        color: var(--color-search-focus);
+        font-weight: 500;
+      }
+
+      .theme-option-btn[data-theme="dark"] {
+        color: #202124;
+      }
+
+      [data-theme="dark"] .theme-option-btn[data-theme="dark"] {
+        color: var(--color-text);
+      }
+
+      .theme-option-btn[data-theme="dark"]:hover {
+        background-color: #f1f3f4;
+      }
+
+      [data-theme="dark"] .theme-option-btn[data-theme="dark"]:hover {
+        background-color: var(--color-hint-bg);
+      }
+
+      .theme-check {
+        margin-left: auto;
+        color: var(--color-search-focus);
+        font-size: 14px;
+      }
+
+      /* AI Chat Interface */
+      .ai-chat-container {
+        display: none;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .ai-chat-container.active {
+        display: block;
+      }
+
+      .ai-chat-header {
+        background: var(--color-ai-bg);
+        border: 1px solid var(--color-ai-border);
+        border-radius: var(--border-radius-large);
+        padding: 20px;
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      .ai-chat-header h2 {
+        margin: 0 0 8px 0;
+        color: var(--color-ai-message-assistant);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .ai-chat-header p {
+        margin: 0;
+        color: var(--color-result-desc);
+        font-size: 14px;
+      }
+
+      .ai-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+        min-height: 150px;
+        max-height: 500px;
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--color-result-bg);
+        border-radius: var(--border-radius-large);
+        border: 1px solid var(--color-border);
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: var(--color-scrollbar-thumb) transparent;
+      }
+
+      .ai-messages::-webkit-scrollbar {
+        width: 16px;
+      }
+      
+      .ai-messages::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 8px;
+      }
+      
+      .ai-messages::-webkit-scrollbar-thumb {
+        background-color: var(--color-scrollbar-thumb);
+        border-radius: 4px;
+      }
+      
+      .ai-messages::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-scrollbar-thumb-hover);
+      }
+
+      .ai-message {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .ai-message.user {
+        flex-direction: row-reverse;
+      }
+
+      .ai-message-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .ai-message.user .ai-message-avatar {
+        background: var(--color-hint-bg);
+        display: none;
+      }
+
+      .ai-message.assistant .ai-message-avatar {
+        background: var(--color-ai-message-assistant);
+      }
+
+      .ai-message-content {
+        background: var(--color-hint-bg);
+        padding: 12px 16px;
+        border-radius: var(--border-radius);
+        max-width: 80%;
+        position: relative;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .ai-message.user .ai-message-content {
+        background: var(--color-hint-bg);
+        color: var(--color-text);
+        border-radius: 18px;
+      }
+
+      .ai-message.assistant .ai-message-content {
+        padding: 0!important;
+        border-radius: 18px;
+        background: none;
+      }
+
+      .ai-message-text {
+        line-height: 1.5;
+      }
+
+      .ai-sources {
+        margin-top: 12px;
+        background: var(--color-result-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+      }
+
+      .ai-sources-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-result-meta);
+      }
+
+      .ai-sources-header:hover {
+        background: var(--color-border);
+      }
+
+      .ai-sources-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ai-sources-toggle {
+        font-size: 10px;
+        transition: transform 0.2s ease;
+      }
+
+      .ai-sources-toggle.expanded {
+        transform: rotate(180deg);
+      }
+
+      .ai-sources-content {
+        padding: 0 12px;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        opacity: 0;
+      }
+
+      .ai-sources-content.expanded {
+        padding: 8px 12px;
+        max-height: 200px;
+        opacity: 1;
+      }
+
+      .ai-source-link {
+        display: inline-block;
+        padding: 2px 4px;
+        margin: 2px 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius-small);
+        font-size: 12px;
+        color: var(--color-result-title);
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .ai-source-link:hover {
+        background: var(--color-search-shadow);
+        border-color: var(--color-search-focus);
+      }
+
+      .ai-source-number {
+        font-weight: bold;
+        color: var(--color-citation);
+        margin-right: 6px;
+      }
+
+      .ai-citation {
+        background: none;
+        border: none;
+        color: var(--color-citation);
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 0;
+        font-size: inherit;
+        font-family: inherit;
+        transition: color 0.2s ease;
+      }
+
+      .ai-citation:hover {
+        color: var(--color-citation-hover);
+        text-decoration: underline;
+      }
+
+      .ai-input-section {
+        margin-top: 16px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+        position: sticky;
+        bottom: 0;
+        z-index: 100;
+      }
+
+      .ai-input {
+        flex: 1;
+        min-height: 44px;
+        padding: 12px 16px;
+        border: 2px solid var(--color-search-border);
+        border-radius: 26px;
+        outline: none;
+        resize: none;
+        font-family: inherit;
+        font-size: 14px;
+        background: var(--color-result-bg);
+        color: var(--color-text);
+        transition: all 0.2s ease;
+        overflow-y: hidden;
+      }
+
+      .ai-input:focus {
+        border-color: var(--color-search-focus);
+        box-shadow: 0 0 0 3px var(--color-search-shadow);
+      }
+
+      .ai-input::placeholder {
+        color: var(--color-stats);
+      }
+
+      .ai-send-btn {
+        background: var(--color-ai-btn);
+        border: none;
+        color: white;
+        padding: 12px;
+        border-radius: 100px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        min-width: 44px;
+        justify-content: center;
+      }
+
+      .ai-send-btn:hover {
+        background: var(--color-ai-btn-hover);
+      }
+
+      .ai-send-btn:disabled {
+        background: var(--color-stats);
+        cursor: not-allowed;
+      }
+
+      .ai-thinking {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--color-stats);
+        font-style: italic;
+        font-size: 14px;
+      }
+
+      .ai-thinking-dots {
+        display: inline-flex;
+        gap: 2px;
+      }
+
+      .ai-thinking-dot {
+        width: 4px;
+        height: 4px;
+        background: var(--color-stats);
+        border-radius: 50%;
+        animation: thinking 1.4s infinite both;
+      }
+
+      .ai-miss {
+        color: var(--color-stats);
+        text-align: center;
+        margin: 0;
+        font-size: 12px;
+      }
+
+      .ai-thinking-dot:nth-child(1) { animation-delay: -0.32s; }
+      .ai-thinking-dot:nth-child(2) { animation-delay: -0.16s; }
+      .ai-thinking-dot:nth-child(3) { animation-delay: 0s; }
+
+      @keyframes thinking {
+        0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+        40% { transform: scale(1); opacity: 1; }
+      }
+
+      /* Regular search interface */
+      .main-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .main-content.hidden {
+        display: none;
+      }
+
+      .stats {
+        text-align: center;
+        margin: 24px 0;
+        color: var(--color-stats);
+        font-size: 14px;
+        padding: 0 24px;
+      }
+
+      .results {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .result-item {
+        background: var(--color-result-bg);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--shadow-light);
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+      }
+
+      .result-item:hover {
+        box-shadow: var(--shadow-medium);
+        border-color: var(--color-border);
+      }
+
+      .result-title {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1.4;
+      }
+
+      .result-title a {
+        color: var(--color-result-title);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .result-title a:hover {
+        text-decoration: underline;
+      }
+
+      .site-favicon {
+        width: 16px;
+        height: 16px;
+        border-radius: var(--border-radius-small);
+        flex-shrink: 0;
+        object-fit: cover;
+      }
+
+      .result-url {
+        color: var(--color-result-url);
+        font-size: 14px;
+        margin-bottom: 8px;
+        word-break: break-all;
+        font-weight: 400;
+      }
+
+      .result-description {
+        color: var(--color-result-desc);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .loading,
+      .no-results {
+        text-align: center;
+        padding: 60px 24px;
+        color: var(--color-loading);
+      }
+
+      .loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .loading-spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid var(--color-border);
+        border-top: 3px solid var(--color-search-focus);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error {
+        background: var(--color-error-bg);
+        color: var(--color-error-text);
+        padding: 16px 20px;
+        border-radius: var(--border-radius);
+        margin: 24px;
+        border-left: 4px solid var(--color-error-text);
+        font-weight: 500;
+        display: none;
+      }
+
+      .hint {
+        display: inline-block;
+        background: var(--color-hint-bg);
+        color: var(--color-hint-text);
+        padding: 4px 8px;
+        border-radius: var(--border-radius-small);
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        border: 1px solid var(--color-hint-border);
+        margin: 0 2px;
+      }
+
+      .search-tips {
+        background: var(--color-result-bg);
+        border-radius: var(--border-radius);
+        padding: 24px;
+        box-shadow: var(--shadow-light);
+        border: 1px solid var(--color-border);
+      }
+
+      .search-tips h3 {
+        margin: 0 0 16px 0;
+        color: var(--color-text);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .search-tips p {
+        margin: 0;
+        color: var(--color-result-desc);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 16px;
+          gap: 16px;
+          flex-wrap: wrap;
+          min-height: auto;
+          padding-top: 16px;
+          padding-bottom: 16px;
+        }
+
+        .logo {
+          font-size: 20px;
+          order: 1;
+          width: 100%;
+          text-align: center;
+        }
+
+        .search-section {
+          order: 2;
+          width: 100%;
+        }
+
+        .theme-toggle {
+          order: 3;
+        }
+
+        .search-input {
+          font-size: 16px;
+        }
+
+        .main-content,
+        .ai-chat-container {
+          padding: 16px;
+        }
+
+        .result-item {
+          padding: 16px;
+        }
+
+        .theme-dropdown {
+          right: 0;
+        }
+
+        .ai-message-content {
+          max-width: 90%;
+        }
+
+        /* スマホ用の入力エリア改善 */
+        .ai-input-section {
+          flex-direction: row;
+          padding: 12px 0 0 0;
+          align-items: center;
+        }
+
+        .ai-input {
+          min-height: 48px;
+          font-size: 16px; /* スマホで文字が小さくなりすぎないように */
+          padding: 12px 16px;
+        }
+
+        .ai-send-btn {
+          min-height: 48px;
+          min-width: 48px;
+          align-self: center;
+        }
+
+        .ai-messages {
+          max-height: 60vh;
+          padding: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .result-title {
+          font-size: 16px;
+        }
+
+        .container {
+          padding: 12px;
+        }
+
+        .theme-current-btn {
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+
+        .ai-chat-header h2 {
+          font-size: 18px;
+        }
+
+        .ai-input {
+          min-height: 52px; /* さらにタッチしやすく */
+        }
+      }
+
+      .search-button {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="logo">かい鯖グループ 検索</div>
+        <div class="search-section">
+          <div class="search-input-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="検索キーワードを入力してください..."
+              autocomplete="off"
+            />
+            <button id="aiToggleBtn" class="ai-toggle-btn" title="AI検索に切り替え" style="display: none;">
+              <i class="fa-solid fa-robot"></i>
+            </button>
+          </div>
+          <button id="searchButton" class="search-button"></button>
+        </div>
+        <div class="theme-toggle" id="themeToggle">
+          <button class="theme-current-btn" id="themeCurrentBtn">
+            <span id="themeCurrentIcon"></span>
+            <span id="themeCurrentLabel"></span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="theme-dropdown" id="themeDropdown">
+            <button class="theme-option-btn" data-theme="light">
+              <i class="fa-solid fa-sun"></i>
+              <span>ライト</span>
+              <span class="theme-check" style="display: none">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </button>
+            <button class="theme-option-btn" data-theme="dark">
+              <i class="fa-solid fa-moon"></i>
+              <span>ダーク</span>
+              <span class="theme-check" style="display: none">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </button>
+            <button class="theme-option-btn" data-theme="system">
+              <i class="fa-solid fa-desktop"></i>
+              <span>システム</span>
+              <span class="theme-check" style="display: none">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regular Search Interface -->
+    <div class="stats" id="stats"></div>
+    <div id="error" class="error" style="display: none"></div>
+    <div id="loading" class="loading" style="display: none">
+      <div class="loading-spinner"></div>
+      <div>検索しています...</div>
+    </div>
+    
+    <div class="main-content" id="mainContent">
+      <div class="results" id="results"></div>
+    </div>
+
+    <!-- AI Chat Interface -->
+    <div class="ai-chat-container" id="aiChatContainer">
+      <div class="ai-chat-header">
+        <h2>
+          <i class="fa-solid fa-robot"></i>
+          AIアシスタント
+        </h2>
+        <p>質問を入力すると、検索結果を元にAIが回答します</p>
+      </div>
+
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-message assistant">
+          <div class="ai-message-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="ai-message-content">
+            <div class="ai-message-text">
+              こんにちは！かい鯖グループに関する質問があれば、お気軽にお聞かせください。検索結果をもとに詳しくお答えします。
+            </div>
+          </div>
+        </div>
+
+        <!-- 入力エリアをai-messages内に移動 -->
+        <div class="ai-input-section">
+          <textarea 
+            id="aiInput" 
+            class="ai-input" 
+            placeholder="質問を入力してください..."
+            rows="1"
+          ></textarea>
+          <button id="aiSendBtn" class="ai-send-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon"><path d="M8.99992 16V6.41407L5.70696 9.70704C5.31643 10.0976 4.68342 10.0976 4.29289 9.70704C3.90237 9.31652 3.90237 8.6835 4.29289 8.29298L9.29289 3.29298L9.36907 3.22462C9.76184 2.90427 10.3408 2.92686 10.707 3.29298L15.707 8.29298L15.7753 8.36915C16.0957 8.76192 16.0731 9.34092 15.707 9.70704C15.3408 10.0732 14.7618 10.0958 14.3691 9.7754L14.2929 9.70704L10.9999 6.41407V16C10.9999 16.5523 10.5522 17 9.99992 17C9.44764 17 8.99992 16.5523 8.99992 16Z"></path></svg>
+          </button>
+        </div>
+        <p class="ai-miss">生成AIはミスをすることがあります。重要な情報を再確認してください。個人情報は入力しないでください。</p>
+      </div>
+    </div>
+
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const searchButton = document.getElementById("searchButton");
+      const aiToggleBtn = document.getElementById("aiToggleBtn");
+      const resultsDiv = document.getElementById("results");
+      const loadingDiv = document.getElementById("loading");
+      const errorDiv = document.getElementById("error");
+      const statsDiv = document.getElementById("stats");
+      const mainContent = document.getElementById("mainContent");
+      const aiChatContainer = document.getElementById("aiChatContainer");
+      const aiMessages = document.getElementById("aiMessages");
+      const aiInput = document.getElementById("aiInput");
+      const aiSendBtn = document.getElementById("aiSendBtn");
+
+      let searchTimeout;
+      let isAiMode = false;
+      let messageCounter = 0; // メッセージ固有のIDを生成するためのカウンター
+
+      // AI mode toggle
+      function toggleAiMode() {
+        isAiMode = !isAiMode;
+        
+        if (isAiMode) {
+          aiToggleBtn.classList.add('active');
+          aiToggleBtn.title = '通常検索に戻る';
+          mainContent.classList.add('hidden');
+          aiChatContainer.classList.add('active');
+          searchInput.placeholder = 'アイコンで通常検索に戻る';
+          hideError();
+          hideLoading();
+          // AI入力にフォーカスを移動
+          setTimeout(() => {
+            aiInput.focus();
+          }, 100);
+        } else {
+          aiToggleBtn.classList.remove('active');
+          aiToggleBtn.title = 'AI検索に切り替え';
+          mainContent.classList.remove('hidden');
+          aiChatContainer.classList.remove('active');
+          searchInput.placeholder = '検索キーワードを入力してください...';
+          // 通常検索入力にフォーカスを移動
+          searchInput.focus();
+        }
+      }
+
+      // Process AI response with citations
+      function processAiResponse(text, sources, messageId) {
+        if (!sources || sources.length === 0) {
+          return { processedText: escapeHtml(text), sources: [] };
+        }
+
+        let processedText = escapeHtml(text);
+
+        // Replace [1], [2], etc. with clickable citations that are message-specific
+        processedText = processedText.replace(/\[(\d+)\]/g, (match, num) => {
+          const index = parseInt(num) - 1;
+          if (index >= 0 && index < sources.length) {
+            return `<button class="ai-citation" onclick="scrollToSource('${messageId}', ${index})" title="ソース${num}を表示">[${num}]</button>`;
+          }
+          return match;
+        });
+
+        return { processedText, sources };
+      }
+
+      // Scroll to source function - now message-specific
+      window.scrollToSource = function(messageId, index) {
+        const sourceLink = document.querySelector(`[data-message-id="${messageId}"][data-source-index="${index}"]`);
+        if (sourceLink) {
+          // Expand sources if collapsed
+          const sourcesContent = sourceLink.closest('.ai-sources-content');
+          const sourcesHeader = sourceLink.closest('.ai-sources').querySelector('.ai-sources-header');
+          
+          if (!sourcesContent.classList.contains('expanded')) {
+            toggleSources(sourcesHeader);
+          }
+
+          // Highlight and scroll to source
+          sourceLink.style.backgroundColor = 'var(--color-search-shadow)';
+          sourceLink.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          setTimeout(() => {
+            sourceLink.style.backgroundColor = '';
+          }, 2000);
+        }
+      };
+
+      // Toggle sources visibility with animation
+      window.toggleSources = function(headerElement) {
+        const sourcesDiv = headerElement.parentElement;
+        const content = sourcesDiv.querySelector('.ai-sources-content');
+        const toggle = headerElement.querySelector('.ai-sources-toggle');
+        
+        const isExpanded = content.classList.contains('expanded');
+        
+        if (isExpanded) {
+          content.classList.remove('expanded');
+          toggle.classList.remove('expanded');
+        } else {
+          content.classList.add('expanded');
+          toggle.classList.add('expanded');
+        }
+      };
+
+      // AI Chat functions
+      function addMessage(content, isUser = false, sources = null) {
+        messageCounter++;
+        const messageId = `message-${messageCounter}`;
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `ai-message ${isUser ? 'user' : 'assistant'}`;
+        messageDiv.setAttribute('data-message-id', messageId);
+        
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'ai-message-avatar';
+        avatarDiv.innerHTML = isUser ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-robot"></i>';
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ai-message-content';
+        
+        if (isUser) {
+          contentDiv.innerHTML = escapeHtml(content);
+        } else {
+          const textDiv = document.createElement('div');
+          textDiv.className = 'ai-message-text';
+          
+          // Process AI response for citations
+          const { processedText, sources: processedSources } = processAiResponse(content, sources, messageId);
+          textDiv.innerHTML = processedText;
+          contentDiv.appendChild(textDiv);
+          
+          // Add sources if they exist
+          if (processedSources && processedSources.length > 0) {
+            const sourcesDiv = document.createElement('div');
+            sourcesDiv.className = 'ai-sources';
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'ai-sources-header';
+            headerDiv.onclick = () => toggleSources(headerDiv);
+            headerDiv.innerHTML = `
+              <div class="ai-sources-title">
+                <i class="fa-solid fa-link"></i>
+                情報源 (${processedSources.length}件)
+              </div>
+              <div class="ai-sources-toggle">
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+            `;
+            
+            const sourcesContentDiv = document.createElement('div');
+            sourcesContentDiv.className = 'ai-sources-content';
+            sourcesContentDiv.innerHTML = processedSources.map((source, index) => `
+              <a href="${source.url}" 
+                 target="_blank" 
+                 rel="noopener noreferrer" 
+                 class="ai-source-link"
+                 data-message-id="${messageId}"
+                 data-source-index="${index}">
+                <span class="ai-source-number">[${index + 1}]</span>
+                ${escapeHtml(source.title)}
+              </a>
+            `).join('');
+            
+            sourcesDiv.appendChild(headerDiv);
+            sourcesDiv.appendChild(sourcesContentDiv);
+            contentDiv.appendChild(sourcesDiv);
+          }
+        }
+        
+        messageDiv.appendChild(avatarDiv);
+        messageDiv.appendChild(contentDiv);
+        
+        // 入力エリアの前にメッセージを追加
+        const inputSection = document.querySelector('.ai-input-section');
+        aiMessages.insertBefore(messageDiv, inputSection);
+        
+        // Scroll to bottom
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }
+
+      function addThinkingMessage() {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'ai-message assistant';
+        messageDiv.id = 'thinking-message';
+        
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'ai-message-avatar';
+        avatarDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ai-message-content';
+        
+        const textDiv = document.createElement('div');
+        textDiv.className = 'ai-message-text';
+        textDiv.innerHTML = `
+          <div class="ai-thinking">
+            <span>考えています</span>
+            <div class="ai-thinking-dots">
+              <div class="ai-thinking-dot"></div>
+              <div class="ai-thinking-dot"></div>
+              <div class="ai-thinking-dot"></div>
+            </div>
+          </div>
+        `;
+        
+        contentDiv.appendChild(textDiv);
+        messageDiv.appendChild(avatarDiv);
+        messageDiv.appendChild(contentDiv);
+        
+        // 入力エリアの前にメッセージを追加
+        const inputSection = document.querySelector('.ai-input-section');
+        aiMessages.insertBefore(messageDiv, inputSection);
+        
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }
+
+      function removeThinkingMessage() {
+        const thinkingMsg = document.getElementById('thinking-message');
+        if (thinkingMsg) {
+          thinkingMsg.remove();
+        }
+      }
+
+      async function sendAiMessage(question) {
+        if (!question.trim()) return;
+        
+        // Add user message
+        addMessage(question, true);
+        
+        // Clear input and reset height
+        aiInput.value = '';
+        aiInput.style.height = 'auto';
+        
+        // Add thinking message
+        addThinkingMessage();
+        
+        // Disable send button
+        aiSendBtn.disabled = true;
+        
+        try {
+          const response = await fetch('/api/ai-search', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ question })
+          });
+          
+          const data = await response.json();
+          
+          // Remove thinking message
+          removeThinkingMessage();
+          
+          if (data.success) {
+            // Add AI response with sources
+            addMessage(data.answer, false, data.sources);
+          } else {
+            addMessage(`エラー: ${data.error}`, false);
+          }
+          
+        } catch (error) {
+          removeThinkingMessage();
+          addMessage(`通信エラーが発生しました: ${error.message}`, false);
+        } finally {
+          aiSendBtn.disabled = false;
+        }
+      }
+
+      // Auto-resize textarea
+      function autoResizeTextarea() {
+        aiInput.style.height = 'auto';
+        aiInput.style.height = Math.min(aiInput.scrollHeight, 120) + 'px';
+      }
+
+      // 検索実行
+      async function performSearch(query) {
+        if (!query.trim()) {
+          resultsDiv.innerHTML = "";
+          statsDiv.innerHTML = "";
+          return;
+        }
+
+        showLoading();
+        hideError();
+
+        try {
+          const response = await fetch(
+            `/api/search?q=${encodeURIComponent(query)}&limit=50`
+          );
+          const data = await response.json();
+
+          hideLoading();
+          displayResults(data);
+          updateStats(data);
+        } catch (error) {
+          hideLoading();
+          showError("検索中にエラーが発生しました: " + error.message);
+        }
+      }
+
+      // 結果表示
+      function displayResults(data) {
+        const { results, total, query } = data;
+
+        if (results.length === 0) {
+          resultsDiv.innerHTML = `
+            <div class="no-results">
+              <div class="search-tips">
+                <h3>「${escapeHtml(
+                  query
+                )}」に一致する結果は見つかりませんでした</h3>
+                <p>検索のヒント：例えば<code class="hint">かい鯖 参加方法</code>のように調べるときは<code class="hint">参加方法</code>だけでやってみよう！</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // タイトル最大長
+        const MAX_TITLE_LENGTH = 60;
+
+        // 記号除去関数
+        function removeSymbols(text) {
+          return text
+            .replace(/[>#*`\-_\[\]\(\)\{\}"'~]/g, "")
+            .replace(/^\s+|\s+$/g, "");
+        }
+
+        const resultsHtml = results
+          .map((result) => {
+            let title = escapeHtml(result.title);
+            title = removeSymbols(title);
+            if (title.length > MAX_TITLE_LENGTH) {
+              title = title.slice(0, MAX_TITLE_LENGTH) + "...";
+            }
+
+            let description = escapeHtml(result.description);
+            description = removeSymbols(description);
+
+            return `
+              <div class="result-item">
+                <div class="result-title">
+                  <img class="site-favicon" 
+                       src="https://www.google.com/s2/favicons?domain=${getDomainFromUrl(
+                         result.url
+                       )}" 
+                       alt="favicon" 
+                       onerror="this.style.display='none'">
+                  <a href="${
+                    result.url
+                  }" target="_blank" rel="noopener noreferrer">
+                    ${title}
+                  </a>
+                </div>
+                <div class="result-url">${escapeHtml(result.url)}</div>
+                <div class="result-description">${description}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        resultsDiv.innerHTML = resultsHtml;
+      }
+
+      // 統計情報更新
+      function updateStats(data) {
+        if (data.results.length > 0) {
+          statsDiv.innerHTML = `${data.total.toLocaleString()} 件の結果`;
+        }
+      }
+
+      // ローディング表示
+      function showLoading() {
+        loadingDiv.style.display = "flex";
+        resultsDiv.innerHTML = "";
+        searchButton.disabled = true;
+      }
+
+      function hideLoading() {
+        loadingDiv.style.display = "none";
+        searchButton.disabled = false;
+      }
+
+      // エラー表示
+      function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = "block";
+      }
+
+      function hideError() {
+        errorDiv.style.display = "none";
+      }
+
+      // HTML エスケープ
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // テーマ切り替えUI
+      const themeCurrentBtn = document.getElementById("themeCurrentBtn");
+      const themeDropdown = document.getElementById("themeDropdown");
+      const themeOptionBtns =
+        themeDropdown.querySelectorAll(".theme-option-btn");
+      const themeCurrentIcon = document.getElementById("themeCurrentIcon");
+      const themeCurrentLabel = document.getElementById("themeCurrentLabel");
+
+      function getThemeIcon(theme) {
+        if (theme === "light") return '<i class="fa-solid fa-sun"></i>';
+        if (theme === "dark") return '<i class="fa-solid fa-moon"></i>';
+        return '<i class="fa-solid fa-desktop"></i>';
+      }
+
+      function getThemeLabel(theme) {
+        if (theme === "light") return "ライト";
+        if (theme === "dark") return "ダーク";
+        return "システム";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "system") {
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          document.documentElement.setAttribute(
+            "data-theme",
+            prefersDark ? "dark" : "light"
+          );
+        } else {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        updateThemeUI(theme);
+      }
+
+      function saveTheme(theme) {
+        localStorage.setItem("theme", theme);
+      }
+
+      function loadTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark" || saved === "system") {
+          return saved;
+        }
+        return "system";
+      }
+
+      function updateThemeUI(theme) {
+        themeCurrentIcon.innerHTML = getThemeIcon(theme);
+        themeCurrentLabel.textContent = getThemeLabel(theme);
+        themeOptionBtns.forEach((btn) => {
+          const btnTheme = btn.getAttribute("data-theme");
+          btn.classList.toggle("selected", btnTheme === theme);
+          btn.querySelector(".theme-check").style.display =
+            btnTheme === theme ? "inline" : "none";
+        });
+      }
+
+      function setupTheme() {
+        let theme = loadTheme();
+        applyTheme(theme);
+
+        // システムテーマ変更時も反映
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", () => {
+            if (loadTheme() === "system") applyTheme("system");
+          });
+
+        themeCurrentBtn.onclick = (e) => {
+          e.stopPropagation();
+          themeDropdown.classList.toggle("show");
+        };
+
+        themeOptionBtns.forEach((btn) => {
+          btn.onclick = () => {
+            const selectedTheme = btn.getAttribute("data-theme");
+            applyTheme(selectedTheme);
+            saveTheme(selectedTheme);
+            themeDropdown.classList.remove("show");
+          };
+        });
+
+        // ドロップダウン外クリックで閉じる
+        document.addEventListener("click", (e) => {
+          if (
+            !themeDropdown.contains(e.target) &&
+            !themeCurrentBtn.contains(e.target)
+          ) {
+            themeDropdown.classList.remove("show");
+          }
+        });
+      }
+
+      // Event Listeners
+      aiToggleBtn.addEventListener('click', toggleAiMode);
+
+      aiSendBtn.addEventListener('click', () => {
+        sendAiMessage(aiInput.value);
+      });
+
+      aiInput.addEventListener('input', autoResizeTextarea);
+
+      aiInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendAiMessage(aiInput.value);
+        }
+      });
+
+      // Regular search event listeners
+      searchInput.addEventListener("input", (e) => {
+        if (isAiMode) return; // Skip regular search in AI mode
+        
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          performSearch(e.target.value);
+        }, 300);
+      });
+
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          if (isAiMode) {
+            // Transfer to AI input and send
+            aiInput.value = e.target.value;
+            sendAiMessage(e.target.value);
+            e.target.value = '';
+          } else {
+            clearTimeout(searchTimeout);
+            performSearch(e.target.value);
+          }
+        }
+      });
+
+      searchButton.addEventListener("click", () => {
+        if (!isAiMode) {
+          performSearch(searchInput.value);
+        }
+      });
+
+      // 統計情報を取得
+      async function loadStats() {
+        try {
+          const response = await fetch("/api/stats");
+          const stats = await response.json();
+
+          if (stats.totalDocuments > 0) {
+            statsDiv.innerHTML = ``;
+          }
+        } catch (error) {
+          console.error("統計情報の取得に失敗:", error);
+        }
+      }
+
+      // URLからドメインを抽取
+      function getDomainFromUrl(url) {
+        try {
+          return new URL(url).hostname;
+        } catch {
+          return url.split("/")[0];
+        }
+      }
+
+      // 初期化
+      document.addEventListener("DOMContentLoaded", () => {
+        searchInput.focus();
+        loadStats();
+        setupTheme();
+        autoResizeTextarea();
+      });
+    </script>
+  </body>
+</html>

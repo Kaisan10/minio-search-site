@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>かい鯖グループ 検索</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --color-bg: #f8f9fa;
+        --color-text: #202124;
+        --color-header-bg: #ffffff;
+        --color-border: #e8eaed;
+        --color-logo: #1a73e8;
+        --color-search-border: #dadce0;
+        --color-search-focus: #1a73e8;
+        --color-result-bg: #ffffff;
+        --color-result-title: #1a73e8;
+        --color-result-url: #006621;
+        --color-result-desc: #4d5156;
+        --color-stats: #70757a;
+        --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+
+      [data-theme="dark"] {
+        --color-bg: #202124;
+        --color-text: #e8eaed;
+        --color-header-bg: #303134;
+        --color-border: #3c4043;
+        --color-logo: #8ab4f8;
+        --color-search-border: #5f6368;
+        --color-search-focus: #8ab4f8;
+        --color-result-bg: #303134;
+        --color-result-title: #8ab4f8;
+        --color-result-url: #5bb974;
+        --color-result-desc: #bdc1c6;
+        --color-stats: #9aa0a6;
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        margin: 0;
+        line-height: 1.6;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .header {
+        background: var(--color-header-bg);
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-light);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--color-logo);
+      }
+
+      .search-section {
+        flex: 1;
+        max-width: 600px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .search-input {
+        flex: 1;
+        height: 44px;
+        padding: 0 16px;
+        font-size: 16px;
+        border: 2px solid var(--color-search-border);
+        border-radius: 22px;
+        background: var(--color-result-bg);
+        color: var(--color-text);
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      .search-input:focus {
+        border-color: var(--color-search-focus);
+        box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.2);
+      }
+
+      .search-button {
+        background: var(--color-search-focus);
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 22px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .search-button:hover {
+        background: #1557b0;
+      }
+
+      .theme-toggle {
+        position: relative;
+      }
+
+      .theme-btn {
+        background: var(--color-result-bg);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        color: var(--color-text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .main-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .results {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .result-item {
+        background: var(--color-result-bg);
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid var(--color-border);
+        transition: 0.2s;
+      }
+
+      .result-item:hover {
+        border-color: var(--color-search-focus);
+      }
+
+      .result-title a {
+        color: var(--color-result-title);
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .result-title a:hover {
+        text-decoration: underline;
+      }
+
+      .result-url {
+        color: var(--color-result-url);
+        font-size: 14px;
+      }
+
+      .result-description {
+        color: var(--color-result-desc);
+        font-size: 14px;
+      }
+
+      .stats {
+        text-align: center;
+        margin: 16px 0;
+        color: var(--color-stats);
+      }
+
+      .error {
+        color: #d93025;
+        background: #fce8e6;
+        border-left: 4px solid #d93025;
+        padding: 12px;
+        border-radius: 8px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="logo">かい鯖グループ 検索</div>
+        <div class="search-section">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="検索キーワードを入力..."
+          />
+          <button id="searchButton" class="search-button">検索</button>
+        </div>
+        <div class="theme-toggle">
+          <button id="themeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i><span>ダーク</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div id="error" class="error"></div>
+      <div id="stats" class="stats"></div>
+      <div id="results" class="results"></div>
+    </div>
+
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const searchButton = document.getElementById("searchButton");
+      const resultsDiv = document.getElementById("results");
+      const statsDiv = document.getElementById("stats");
+      const errorDiv = document.getElementById("error");
+      const themeBtn = document.getElementById("themeBtn");
+
+      // === テーマ切り替え ===
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+        themeBtn.innerHTML =
+          theme === "dark"
+            ? '<i class="fa-solid fa-sun"></i><span>ライト</span>'
+            : '<i class="fa-solid fa-moon"></i><span>ダーク</span>';
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const saved = localStorage.getItem("theme") || "system";
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(saved === "system" ? (prefersDark ? "dark" : "light") : saved);
+      });
+
+      // === 検索機能 ===
+      async function performSearch(query) {
+        if (!query.trim()) return;
+        errorDiv.style.display = "none";
+        resultsDiv.innerHTML = "検索中...";
+        statsDiv.textContent = "";
+
+        try {
+          const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=50`);
+          const data = await res.json();
+          if (!data.results?.length) {
+            resultsDiv.innerHTML = `<div style="color:var(--color-stats);text-align:center;">「${query}」に一致する結果は見つかりません。</div>`;
+            return;
+          }
+
+          statsDiv.textContent = `${data.total} 件の結果`;
+          resultsDiv.innerHTML = data.results
+            .map(
+              (r) => `
+              <div class="result-item">
+                <div class="result-title"><a href="${r.url}" target="_blank">${escapeHtml(r.title)}</a></div>
+                <div class="result-url">${escapeHtml(r.url)}</div>
+                <div class="result-description">${escapeHtml(r.description)}</div>
+              </div>`
+            )
+            .join("");
+        } catch (err) {
+          errorDiv.style.display = "block";
+          errorDiv.textContent = "検索中にエラーが発生しました: " + err.message;
+          resultsDiv.innerHTML = "";
+        }
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      searchButton.addEventListener("click", () => performSearch(searchInput.value));
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") performSearch(searchInput.value);
+      });
+    </script>
+  </body>
+</html>
