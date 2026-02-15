@@ -59,3 +59,4 @@ A Google-style search interface for markdown files stored in MinIO S3. This proj
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+# minio-search-site
